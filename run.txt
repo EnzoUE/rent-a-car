@@ -1,0 +1,8 @@
+#BACKEND
+cd ~/Desktop/projetos/rent_a_car/backend
+./mvnw spring-boot:run
+
+
+#FRONTEND
+cd ~/Desktop/projetos/rent_a_car/frontend
+npm run dev

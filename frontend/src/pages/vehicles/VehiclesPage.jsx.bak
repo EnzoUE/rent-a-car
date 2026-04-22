@@ -1,0 +1,151 @@
+import { useState, useEffect } from "react";
+import { useSearchParams } from "react-router-dom";
+import { getVehicles, searchVehicles, getPickupCities } from "../../api/vehicles";
+import { BRANDS_LIST } from "../../data/carData";
+import VehicleCard from "../../components/ui/VehicleCard";
+import Spinner from "../../components/ui/Spinner";
+
+const CATEGORIES = ["", "SEDAN", "SUV", "HATCHBACK", "COUPE", "TRUCK", "VAN", "ELECTRIC", "LUXURY"];
+const TODAY = new Date().toISOString().split("T")[0];
+
+export default function VehiclesPage() {
+    const [searchParams] = useSearchParams();
+    const [vehicles, setVehicles]   = useState([]);
+    const [locationCities, setLocationCities] = useState([]);
+    const [loading, setLoading]     = useState(true);
+    const [filters, setFilters]     = useState({
+        location:   searchParams.get("location") || "",
+        category:   "",
+        minPrice:   "",
+        maxPrice:   "",
+        startDate:  "",
+        endDate:    "",
+    });
+    
+    const fetchVehicles = async (params = {}) => {
+        setLoading(true);
+        try {
+            const hasFilters = Object.values(params).some(v => v !== "" && v != null);
+            const res = hasFilters ? await searchVehicles(params) : await getVehicles();
+            setVehicles(res.data);
+        } catch (err) {
+            console.error(err);
+        } finally {
+            setLoading(false);
+        }
+    };
+
+    useEffect(() => {
+        getPickupCities()
+            .then(res => setLocationCities(res.data))
+            .catch(err => console.error("ERRO CIDADES:", err));
+    }, []);
+
+    useEffect(() => {
+        const loc = searchParams.get("location") || "";
+        const initial = { ...(loc ? { location: loc } : {}) };
+        fetchVehicles(initial);
+    }, []);
+
+    const handleSearch = (e) => {
+        e.preventDefault();
+        const params = {};
+        if (filters.location)   params.location  = filters.location;
+        if (filters.category)   params.category  = filters.category;
+        if (filters.minPrice)   params.minPrice  = filters.minPrice;
+        if (filters.maxPrice)   params.maxPrice  = filters.maxPrice;
+        if (filters.startDate)  params.startDate = filters.startDate;
+        if (filters.endDate)    params.endDate   = filters.endDate;
+        fetchVehicles(params);
+    };
+
+    const handleReset = () => {
+        setFilters({ location: "", category: "", minPrice: "", maxPrice: "", startDate: "", endDate: "" });
+        fetchVehicles();
+    };
+
+    const setF = (key, val) => setFilters(prev => ({ ...prev, [key]: val }));
+
+    return (
+        <div>
+            {/* Filtros */}
+            <div className="card p-5 mb-6">
+                <form onSubmit={handleSearch}>
+                    {/* Linha 1: Datas */}
+                    <div className="flex flex-wrap gap-3 mb-3">
+                        <div className="flex-1 min-w-[160px]">
+                            <label className="block text-xs font-medium text-gray-600 mb-1">📅 Data de início</label>
+                            <input type="date" className="input" min={TODAY}
+                                   value={filters.startDate}
+                                   onChange={e => {
+                                       setF("startDate", e.target.value);
+                                       if (filters.endDate && e.target.value > filters.endDate)
+                                           setF("endDate", "");
+                                   }} />
+                        </div>
+                        <div className="flex-1 min-w-[160px]">
+                            <label className="block text-xs font-medium text-gray-600 mb-1">📅 Data de fim</label>
+                            <input type="date" className="input"
+                                   min={filters.startDate || TODAY}
+                                   value={filters.endDate}
+                                   onChange={e => setF("endDate", e.target.value)} />
+                        </div>
+                    </div>
+
+                    {/* Linha 2: Restantes filtros */}
+                    <div className="flex flex-wrap gap-3 items-end">
+                        <div className="flex-1 min-w-[140px]">
+                            <label className="block text-xs font-medium text-gray-600 mb-1">📍 Localização</label>
+                            <select className="input" value={filters.location} onChange={e => setF("location", e.target.value)}>
+                                <option value="">Todas as cidades</option>
+                                {locationCities.map(l => <option key={l} value={l}>{l}</option>)}
+                            </select>
+                        </div>
+                        <div className="flex-1 min-w-[130px]">
+                            <label className="block text-xs font-medium text-gray-600 mb-1">Categoria</label>
+                            <select className="input" value={filters.category} onChange={e => setF("category", e.target.value)}>
+                                {CATEGORIES.map(c => <option key={c} value={c}>{c || "Todas"}</option>)}
+                            </select>
+                        </div>
+                        <div className="w-28">
+                            <label className="block text-xs font-medium text-gray-600 mb-1">Preço mín.</label>
+                            <input className="input" type="number" placeholder="€" min={0}
+                                   value={filters.minPrice}
+                                   onKeyDown={e => ["-","e","E","+"].includes(e.key) && e.preventDefault()}
+                                   onChange={e => setF("minPrice", e.target.value)} />
+                        </div>
+                        <div className="w-28">
+                            <label className="block text-xs font-medium text-gray-600 mb-1">Preço máx.</label>
+                            <input className="input" type="number" placeholder="€" min={0}
+                                   value={filters.maxPrice}
+                                   onKeyDown={e => ["-","e","E","+"].includes(e.key) && e.preventDefault()}
+                                   onChange={e => setF("maxPrice", e.target.value)} />
+                        </div>
+                        <button type="submit" className="btn-primary">Pesquisar</button>
+                        <button type="button" onClick={handleReset} className="btn-secondary">Limpar</button>
+                    </div>
+                </form>
+            </div>
+
+            {/* Resultados */}
+            {loading ? (
+                <div className="flex justify-center py-20"><Spinner size="lg" /></div>
+            ) : vehicles.length === 0 ? (
+                <div className="text-center py-20 text-gray-500">
+                    <div className="text-5xl mb-3">🚗</div>
+                    <p className="font-medium">Nenhum carro encontrado</p>
+                    <p className="text-sm mt-1">Tenta outros filtros ou datas</p>
+                </div>
+            ) : (
+                <>
+                    <p className="text-sm text-gray-500 mb-4">
+                        {vehicles.length} carro{vehicles.length !== 1 ? "s" : ""} disponíve{vehicles.length !== 1 ? "is" : "l"}
+                    </p>
+                    <div className="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-3 gap-6">
+                        {vehicles.map(v => <VehicleCard key={v.id} vehicle={v} />)}
+                    </div>
+                </>
+            )}
+        </div>
+    );
+}

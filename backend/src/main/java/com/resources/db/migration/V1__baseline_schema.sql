@@ -1,0 +1,2 @@
+-- Tabela já existe, este ficheiro serve de linha de base histórica
+-- Flyway marca como aplicado mas não executa (por causa do baseline-on-migrate)

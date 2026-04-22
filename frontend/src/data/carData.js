@@ -1,0 +1,43 @@
+export const CAR_BRANDS = {
+    "Audi":          ["A1","A2","A3","A4","A5","A6","A7","A8","Q2","Q3","Q4 e-tron","Q5","Q7","Q8","TT","R8","e-tron GT"],
+    "BMW":           ["Série 1","Série 2","Série 3","Série 4","Série 5","Série 6","Série 7","X1","X2","X3","X4","X5","X6","X7","iX","i3","i4","i5","M2","M3","M4","M5"],
+    "Citroën":       ["C1","C2","C3","C3 Aircross","C4","C4 Cactus","C5 Aircross","C5 X","Berlingo","Jumpy","Spacetourer"],
+    "Dacia":         ["Sandero","Logan","Duster","Jogger","Spring","Bigster"],
+    "Fiat":          ["500","500C","500X","500L","Panda","Tipo","Doblò","Punto","Bravo"],
+    "Ford":          ["Fiesta","Focus","Mondeo","Puma","Kuga","EcoSport","Explorer","Mustang","Mustang Mach-E","Ranger","Transit","Galaxy","Edge"],
+    "Honda":         ["Civic","Jazz","Accord","CR-V","HR-V","ZR-V","e","FR-V"],
+    "Hyundai":       ["i10","i20","i30","i40","Tucson","Santa Fe","Kona","Ioniq 5","Ioniq 6","NEXO","Veloster"],
+    "Jeep":          ["Renegade","Compass","Cherokee","Grand Cherokee","Wrangler","Gladiator","Avenger"],
+    "Kia":           ["Picanto","Rio","Ceed","ProCeed","Stonic","Sportage","Sorento","Niro","EV6","EV9","Carnival"],
+    "Land Rover":    ["Defender","Discovery","Discovery Sport","Range Rover","Range Rover Sport","Range Rover Evoque","Range Rover Velar"],
+    "Mazda":         ["Mazda2","Mazda3","Mazda6","CX-3","CX-5","CX-60","CX-80","MX-5"],
+    "Mercedes-Benz": ["Classe A","Classe B","Classe C","Classe E","Classe S","CLA","CLS","GLA","GLB","GLC","GLE","GLS","EQA","EQB","EQC","EQE","EQS","Sprinter","Vito","Viano"],
+    "MINI":          ["3 Portas","5 Portas","Cabrio","Clubman","Countryman","Paceman","Cooper SE"],
+    "Mitsubishi":    ["Outlander","Eclipse Cross","ASX","L200","Space Star","Pajero","Colt"],
+    "Nissan":        ["Micra","Juke","Qashqai","X-Trail","Leaf","Ariya","Navara","Pulsar","Note"],
+    "Opel":          ["Corsa","Astra","Insignia","Mokka","Mokka-e","Crossland","Grandland","Zafira","Vivaro","Combo"],
+    "Peugeot":       ["108","208","308","408","508","2008","3008","5008","e-208","e-2008","Rifter","Partner","Expert"],
+    "Porsche":       ["911","718 Boxster","718 Cayman","Cayenne","Macan","Panamera","Taycan"],
+    "Renault":       ["Clio","Megane","Laguna","Captur","Kadjar","Koleos","Zoe","Twingo","Scenic","Kangoo","Trafic","Arkana","Austral"],
+    "SEAT":          ["Ibiza","Leon","Ateca","Arona","Tarraco","Alhambra","Toledo"],
+    "Skoda":         ["Fabia","Rapid","Octavia","Superb","Kodiaq","Kamiq","Karoq","Enyaq","Scala"],
+    "Smart":         ["ForTwo","ForFour","#1","#3"],
+    "Subaru":        ["Impreza","Legacy","Forester","Outback","XV","BRZ","Solterra"],
+    "Tesla":         ["Model 3","Model Y","Model S","Model X","Cybertruck"],
+    "Toyota":        ["Aygo","Aygo X","Yaris","Corolla","Camry","Avensis","C-HR","RAV4","Land Cruiser","Hilux","Prius","bZ4X","GR86"],
+    "Volkswagen":    ["Polo","Golf","Passat","Arteon","T-Cross","T-Roc","Tiguan","Touareg","Touran","Sharan","ID.3","ID.4","ID.5","Transporter","Caddy"],
+    "Volvo":         ["V40","V60","V90","S60","S90","XC40","XC60","XC90","C40 Recharge","EX30","EX90"],
+};
+
+export const BRANDS_LIST = Object.keys(CAR_BRANDS).sort();
+
+export const LOCATIONS_PT = [
+    "Albufeira","Alenquer","Almada","Amadora","Aveiro","Barcelos","Barreiro",
+    "Beja","Braga","Bragança","Caldas da Rainha","Cascais","Castelo Branco",
+    "Coimbra","Covilhã","Évora","Faro","Famalicão","Funchal","Fundão",
+    "Gondomar","Guarda","Guimarães","Lagos","Leiria","Lisboa","Loulé",
+    "Loures","Maia","Matosinhos","Montijo","Odivelas","Oeiras",
+    "Palmela","Paredes","Penafiel","Ponta Delgada","Portimão","Portalegre",
+    "Porto","Santarém","Setúbal","Seixal","Sintra","Tavira","Torres Vedras",
+    "Viana do Castelo","Vila Nova de Gaia","Vila Real","Viseu",
+].sort();
